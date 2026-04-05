@@ -1,0 +1,16 @@
+services:
+  server:
+    build: .
+    ports:
+      - "9090:9090"
+    stdin_open: true
+    tty: true
+
+  client:
+    build: .
+    network_mode: host
+    stdin_open: true
+    tty: true
+    command: ["java", "-cp", "target/alternated-mutex-server.jar", "rt4.example.AlternatedMutexClient"]
+    depends_on:
+      - server
